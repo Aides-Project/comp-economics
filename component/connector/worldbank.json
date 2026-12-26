@@ -1,0 +1,582 @@
+{
+  "operations": [
+    {
+      "id": "catalog",
+      "name": "Find GDP indicators",
+      "description": "Search the reviewed WDI source 2 definitions by name, unit or stable code.",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "worldbank"
+        }
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "pinned": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "minItems": 0,
+            "maxItems": 3
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "economies",
+      "name": "Find economies and aggregates",
+      "description": "Filter the public World Bank directory locally. A blank term shows common choices. Use * for all.",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "worldbank"
+        }
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "pinned": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "minItems": 0,
+            "maxItems": 3
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "compare",
+      "name": "Compare annual indicators",
+      "description": "Compare one GDP series across up to three economies or up to three series in one economy. Maximum 90 annual observations.",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "worldbank"
+        }
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "economies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "indicators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NY.GDP.PCAP.KD",
+                "NY.GDP.PCAP.CD",
+                "NY.GDP.PCAP.PP.KD",
+                "NY.GDP.MKTP.KD",
+                "NY.GDP.MKTP.CD",
+                "NY.GDP.MKTP.KD.ZG"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 9999
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 9999
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "2"
+            ]
+          },
+          "includeAggregates": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "economies",
+          "indicators",
+          "start",
+          "end",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "integer",
+                  "minimum": 1960,
+                  "maximum": 9999
+                },
+                "economy": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "indicator": {
+                  "type": "string",
+                  "enum": [
+                    "NY.GDP.PCAP.KD",
+                    "NY.GDP.PCAP.CD",
+                    "NY.GDP.PCAP.PP.KD",
+                    "NY.GDP.MKTP.KD",
+                    "NY.GDP.MKTP.CD",
+                    "NY.GDP.MKTP.KD.ZG"
+                  ]
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "yoy": {
+                  "type": "number"
+                },
+                "points": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "economy",
+                "indicator",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 90
+          },
+          "source": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "common": {
+            "type": "string"
+          },
+          "definitions": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "source",
+          "updated",
+          "retrieved",
+          "url",
+          "license",
+          "attribution",
+          "coverage",
+          "common",
+          "definitions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "favorite",
+      "name": "Read a favorite series",
+      "description": "Check the last 20 calendar years for the latest observation of a configured economy.",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "worldbank"
+        }
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "economy": {
+            "type": "string",
+            "maxLength": 3
+          },
+          "indicator": {
+            "type": "string",
+            "enum": [
+              "",
+              "NY.GDP.PCAP.KD",
+              "NY.GDP.PCAP.CD",
+              "NY.GDP.PCAP.PP.KD",
+              "NY.GDP.MKTP.KD",
+              "NY.GDP.MKTP.CD",
+              "NY.GDP.MKTP.KD.ZG"
+            ]
+          }
+        },
+        "required": [
+          "economy",
+          "indicator"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "integer",
+                  "minimum": 1960,
+                  "maximum": 9999
+                },
+                "economy": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "indicator": {
+                  "type": "string",
+                  "enum": [
+                    "NY.GDP.PCAP.KD",
+                    "NY.GDP.PCAP.CD",
+                    "NY.GDP.PCAP.PP.KD",
+                    "NY.GDP.MKTP.KD",
+                    "NY.GDP.MKTP.CD",
+                    "NY.GDP.MKTP.KD.ZG"
+                  ]
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "yoy": {
+                  "type": "number"
+                },
+                "points": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "economy",
+                "indicator",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1
+          },
+          "updated": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "trend",
+      "name": "Chart an annual GDP series",
+      "description": "Plot one indicator for one economy over at most 40 years. The year is a label. Missing measurements are blank.",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "worldbank"
+        }
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "economies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "indicators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NY.GDP.PCAP.KD",
+                "NY.GDP.PCAP.CD",
+                "NY.GDP.PCAP.PP.KD",
+                "NY.GDP.MKTP.KD",
+                "NY.GDP.MKTP.CD",
+                "NY.GDP.MKTP.KD.ZG"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 9999
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 9999
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "2"
+            ]
+          },
+          "includeAggregates": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "economies",
+          "indicators",
+          "start",
+          "end",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "common": {
+            "type": "string"
+          },
+          "definitions": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "source",
+          "updated",
+          "retrieved",
+          "url",
+          "license",
+          "attribution",
+          "coverage",
+          "common",
+          "definitions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

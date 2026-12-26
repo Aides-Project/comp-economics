@@ -1,0 +1,130 @@
+{
+  "presentationVersion": 4,
+  "errorState": "@l10n:error",
+  "title": "@l10n:widget.favorite.name",
+  "accessibility": "@l10n:widget.status",
+  "emptyState": "@l10n:widget.empty",
+  "target": "series",
+  "state": {
+    "economy": "",
+    "indicator": ""
+  },
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "economy": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 3,
+        "title": "@l10n:config.favorite",
+        "description": "@l10n:config.favoriteHelp"
+      },
+      "indicator": {
+        "type": "string",
+        "enum": [
+          "NY.GDP.PCAP.KD",
+          "NY.GDP.PCAP.CD",
+          "NY.GDP.PCAP.PP.KD",
+          "NY.GDP.MKTP.KD",
+          "NY.GDP.MKTP.CD",
+          "NY.GDP.MKTP.KD.ZG"
+        ],
+        "title": "@l10n:field.indicator"
+      }
+    },
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "favorite",
+      "operation": "favorite",
+      "name": "@l10n:op.favorite",
+      "input": {
+        "economy": "$state.economy",
+        "indicator": "$state.indicator"
+      }
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:widget.status"
+    },
+    {
+      "type": "list",
+      "source": "favorite",
+      "title": "@l10n:widget.favorite.name",
+      "fields": [
+        "year",
+        "economy",
+        "indicator",
+        "value",
+        "unit"
+      ],
+      "columns": {
+        "year": {
+          "label": "@l10n:field.year"
+        },
+        "economy": {
+          "label": "@l10n:field.economy"
+        },
+        "indicator": {
+          "label": "@l10n:field.indicator"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "unit": {
+          "label": "@l10n:field.unit"
+        }
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.updated"
+        },
+        {
+          "type": "text",
+          "source": "favorite",
+          "fields": [
+            "updated"
+          ],
+          "columns": {
+            "updated": {
+              "label": "@l10n:field.updated"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retrieved"
+        },
+        {
+          "type": "text",
+          "source": "favorite",
+          "fields": [
+            "retrieved"
+          ],
+          "columns": {
+            "retrieved": {
+              "label": "@l10n:field.retrieved"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:widget.credit"
+    }
+  ]
+}
