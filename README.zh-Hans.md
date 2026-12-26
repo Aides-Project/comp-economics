@@ -30,7 +30,7 @@
 
 ## 使用要求 {#requirements}
 
-需要 Aides 0.8.3 或更新版本，并具备已审核的世界银行服务、原生比较和导出审批能力。本地版本尚未发布。查询经济体目录和数值需要联网，无需付费订阅、API 密钥或电子表格组件。离线时不可查，限流后请等候。来源、单位、观测状态或定义发生意外变化时将停止读取。
+需要 Aides 0.8.3 或更新版本，并具备已审核的世界银行服务、原生比较和导出审批能力。查询经济体目录和数值需要联网，无需付费订阅、API 密钥或电子表格组件。离线时不可查，限流后请等候。来源、单位、观测状态或定义发生意外变化时将停止读取。
 
 ## 权限 {#permissions}
 
@@ -40,7 +40,7 @@
 
 ## 开发 {#development}
 
-使用[固定工具版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)，并用本轮匹配的本地工具和宿主复测。按英文文档运行 CLI、Node、EcoN16 服务端与导出测试，预览两种语言及四种状态，在隔离工作区安装并移除。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)在兼容宿主上运行 CLI、Node、EcoN16 服务端与导出测试，预览两种语言及四种状态，在隔离工作区安装并移除。
 
 ## 参与贡献 {#contributing}
 
