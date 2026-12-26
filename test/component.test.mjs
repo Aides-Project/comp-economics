@@ -15,7 +15,10 @@ test('host owns the five anonymous, read-only routes', () => {
     assert.deepEqual(op.effects,['read','outbound'])
     assert.deepEqual(op.availability,op.id==='favorite'?['widget']:op.id==='trend'?['agent']:['view','agent'])
     for(const schema of [op.input,op.output]) assert.equal(schema.additionalProperties,false)
-    assert.ok(cases.some(c=>c.expect==='accept' && c.operation===op.id))
+    for(const expected of ['accept','deny']){
+      assert.ok(cases.some(c=>c.connector==='worldbank' && c.operation===op.id && c.expect===expected),
+        'Missing '+expected+' fixture for '+op.id)
+    }
   }
 })
 test('GDP basis, source and actual year stay explicit', () => {
