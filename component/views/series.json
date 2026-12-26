@@ -1,0 +1,309 @@
+{
+  "presentationVersion": 4,
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.series.name",
+  "accessibility": "@l10n:result.access",
+  "emptyState": "@l10n:empty",
+  "state": {
+    "economies": [
+      "AUS",
+      "CHN",
+      "USA"
+    ],
+    "indicators": [
+      "NY.GDP.PCAP.KD"
+    ],
+    "start": 2005,
+    "end": 2024,
+    "source": "2",
+    "includeAggregates": false,
+    "findEconomy": "",
+    "findMeasure": ""
+  },
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "economies": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3
+        },
+        "minItems": 1,
+        "maxItems": 3,
+        "default": [
+          "AUS",
+          "CHN",
+          "USA"
+        ],
+        "title": "@l10n:config.economies",
+        "description": "@l10n:config.codes"
+      },
+      "indicators": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "NY.GDP.PCAP.KD",
+            "NY.GDP.PCAP.CD",
+            "NY.GDP.PCAP.PP.KD",
+            "NY.GDP.MKTP.KD",
+            "NY.GDP.MKTP.CD",
+            "NY.GDP.MKTP.KD.ZG"
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 3,
+        "default": [
+          "NY.GDP.PCAP.KD"
+        ],
+        "title": "@l10n:config.indicators"
+      },
+      "start": {
+        "type": "integer",
+        "minimum": 1960,
+        "maximum": 9999,
+        "default": 2005,
+        "title": "@l10n:start"
+      },
+      "end": {
+        "type": "integer",
+        "minimum": 1960,
+        "maximum": 9999,
+        "default": 2024,
+        "title": "@l10n:end"
+      },
+      "includeAggregates": {
+        "type": "boolean",
+        "default": false,
+        "title": "@l10n:allow"
+      }
+    },
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "catalog",
+      "operation": "catalog",
+      "name": "@l10n:op.catalog",
+      "input": {
+        "term": "$state.findMeasure",
+        "pinned": "$state.indicators"
+      }
+    },
+    {
+      "id": "economies",
+      "operation": "economies",
+      "name": "@l10n:op.economies",
+      "input": {
+        "term": "$state.findEconomy",
+        "pinned": "$state.economies"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "compare",
+      "operation": "compare",
+      "name": "@l10n:op.compare",
+      "input": {
+        "economies": "$state.economies",
+        "indicators": "$state.indicators",
+        "start": "$state.start",
+        "end": "$state.end",
+        "source": "$state.source",
+        "includeAggregates": "$state.includeAggregates"
+      }
+    }
+  ],
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "worldbank",
+      "operation": "compare",
+      "layout": "table",
+      "fields": [
+        "source",
+        "updated",
+        "retrieved",
+        "url",
+        "attribution",
+        "license",
+        "common",
+        "items.year",
+        "items.economy",
+        "items.indicator",
+        "items.value",
+        "items.unit"
+      ]
+    },
+    {
+      "mode": "temporary",
+      "connector": "worldbank",
+      "operation": "trend",
+      "layout": "chart",
+      "fields": [
+        "source",
+        "updated",
+        "retrieved",
+        "url",
+        "attribution",
+        "license",
+        "coverage",
+        "definitions",
+        "items.period",
+        "items.unit",
+        "items.value"
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:rules"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:search.hint"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:where",
+      "children": [
+        {
+          "type": "search",
+          "id": "findEconomy",
+          "title": "@l10n:search.economies"
+        },
+        {
+          "type": "multiselect",
+          "id": "economies",
+          "title": "@l10n:where",
+          "source": "economies",
+          "fields": [
+            "id",
+            "label"
+          ],
+          "required": true
+        },
+        {
+          "type": "toggle",
+          "id": "includeAggregates",
+          "title": "@l10n:allow"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:what",
+      "children": [
+        {
+          "type": "picker",
+          "id": "source",
+          "title": "@l10n:field.source",
+          "options": [
+            "2"
+          ],
+          "optionLabels": [
+            "@l10n:source.wdi"
+          ],
+          "required": true
+        },
+        {
+          "type": "search",
+          "id": "findMeasure",
+          "title": "@l10n:search.catalog"
+        },
+        {
+          "type": "multiselect",
+          "id": "indicators",
+          "title": "@l10n:what",
+          "source": "catalog",
+          "fields": [
+            "id",
+            "label"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:when",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "number",
+              "id": "start",
+              "title": "@l10n:start",
+              "integer": true,
+              "required": true
+            },
+            {
+              "type": "number",
+              "id": "end",
+              "title": "@l10n:end",
+              "integer": true,
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "action": "compare",
+      "title": "@l10n:op.compare"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:save"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:result.help"
+    },
+    {
+      "type": "result",
+      "title": "@l10n:result",
+      "accessibility": "@l10n:result.access",
+      "action": "compare",
+      "itemsKey": "items",
+      "fields": [
+        "year",
+        "economy",
+        "indicator",
+        "value",
+        "unit",
+        "yoy",
+        "points"
+      ],
+      "columns": {
+        "year": {
+          "label": "@l10n:field.year"
+        },
+        "economy": {
+          "label": "@l10n:field.economy"
+        },
+        "indicator": {
+          "label": "@l10n:field.indicator"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "unit": {
+          "label": "@l10n:field.unit"
+        },
+        "yoy": {
+          "label": "@l10n:field.yoy"
+        },
+        "points": {
+          "label": "@l10n:field.points"
+        }
+      }
+    }
+  ]
+}
