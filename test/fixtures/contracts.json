@@ -10,6 +10,25 @@
   },
   {
     "connector": "worldbank",
+    "operation": "catalog",
+    "caller": "automation",
+    "input": {
+      "term": "人均"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "catalog",
+    "caller": "agent",
+    "input": {
+      "term": "人均",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
     "operation": "economies",
     "caller": "view",
     "input": {
@@ -19,6 +38,30 @@
       ]
     },
     "expect": "accept"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "economies",
+    "caller": "widget",
+    "input": {
+      "term": "AU"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "economies",
+    "caller": "view",
+    "input": {
+      "term": "AU",
+      "pinned": [
+        "AUS",
+        "CHN",
+        "USA",
+        "CAN"
+      ]
+    },
+    "expect": "deny"
   },
   {
     "connector": "worldbank",
