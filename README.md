@@ -11,7 +11,7 @@ Compare annual GDP across economies or inspect several measures for one economy.
 - **Compare indicators** uses the [World Bank Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures). The reviewed source is World Development Indicators (WDI, ID 2). Other databases and unreviewed indicators are unavailable.
 - Choose real GDP per person in 2015 USD, nominal GDP per person in current USD, or purchasing-power-adjusted GDP per person in 2021 international dollars. Total GDP is available in 2015 or current USD. Annual GDP growth is a percentage.
 - Switch between table and chart in a comparison result. Values retain the original units. Missing observations stay blank. A year-on-year change requires adjacent observations and a nonzero prior value. Changes in growth rates use percentage points. Compare only years shared by every series. The coverage summary gives the actual latest year for each series.
-- **Compare GDP** in Chat offers a sourced table and a separate single-series chart. A Chat card may be shorter than the result. Check the period and partial-result notice before drawing conclusions.
+- **Compare GDP** in Chat offers a sourced table and a separate single-series chart. Chat keeps the source and dates above the data. The table preview shows at most 47 observations. The three-economy example below has 60. If the card is partial, open **Compare indicators**, run the same selection and verify the revision date before using the full result.
 - **Favorite indicator** looks back 20 calendar years, including this one, and reports the latest observed year. It only reads a configured economy and measure while allowed. Open the View for a full comparison.
 
 ## Getting started

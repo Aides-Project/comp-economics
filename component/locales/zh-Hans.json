@@ -25,7 +25,7 @@
   "field.attribution": "数据提供方",
   "field.license": "许可",
   "field.coverage": "覆盖范围和最新值",
-  "field.common": "各序列均有数据的年份",
+  "field.common": "共同年份 · Chat 最多显示 47 条观测值。完整数据请看「指标比较」。",
   "field.definitions": "指标定义",
   "search.economies": "名称或代码，如日本或 JPN",
   "search.catalog": "指标、口径或 WDI 代码",

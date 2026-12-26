@@ -124,18 +124,18 @@
       "operation": "compare",
       "layout": "table",
       "fields": [
-        "items.year",
-        "items.economy",
-        "items.indicator",
-        "items.value",
-        "items.unit",
         "source",
         "updated",
         "retrieved",
         "url",
         "attribution",
         "license",
-        "common"
+        "common",
+        "items.year",
+        "items.economy",
+        "items.indicator",
+        "items.value",
+        "items.unit"
       ]
     },
     {
@@ -144,9 +144,6 @@
       "operation": "trend",
       "layout": "chart",
       "fields": [
-        "items.period",
-        "items.unit",
-        "items.value",
         "source",
         "updated",
         "retrieved",
@@ -154,7 +151,10 @@
         "attribution",
         "license",
         "coverage",
-        "definitions"
+        "definitions",
+        "items.period",
+        "items.unit",
+        "items.value"
       ]
     }
   ],

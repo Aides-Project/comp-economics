@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Keep sources, dates and licensing visible on partial Chat cards. Open Compare indicators to inspect the full table.
+
 ## 1.0.0
 
 ### Added
