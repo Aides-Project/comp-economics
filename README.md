@@ -30,7 +30,7 @@ Compare annual GDP across economies or inspect several measures for one economy.
 
 ## Requirements
 
-Use Aides 0.8.3 or later with the reviewed World Bank service, native comparison renderer and export approval support. This local project has no published release. A network connection is required for the public directory and observations. No paid subscription, API key or spreadsheet component is needed. Offline results are unavailable. Wait after a rate limit. An unexpected source, unit, status or definition stops the read for review.
+Use Aides 0.8.3 or later with the reviewed World Bank service, native comparison renderer and export approval support. A network connection is required for the public directory and observations. No paid subscription, API key or spreadsheet component is needed. Offline results are unavailable. Wait after a rate limit. An unexpected source, unit, status or definition stops the read for review.
 
 ## Permissions
 
@@ -40,7 +40,7 @@ Disable the relevant Area operations or remove the binding to stop reads. Rechec
 
 ## Development
 
-Use the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) and set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts. This development version also requires the matching local ecosystem services toolchain and host. Keep public workflow pins unchanged until reviewed tools are released.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Test with a compatible host in an isolated workspace.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -48,6 +48,7 @@ node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

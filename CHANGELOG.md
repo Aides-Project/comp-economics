@@ -16,4 +16,4 @@
 
 ### Upgrade
 
-- This initial version requires Aides 0.8.3 with ecosystem services. Enable the desired reads in the Area and configure favorites separately.
+- This initial version requires a host with ecosystem services. Enable the desired reads in the Area and configure favorites separately.
