@@ -5,15 +5,15 @@ import manifest from '../component/component.json' with {type:'json'}
 import connector from '../component/connector/worldbank.json' with {type:'json'}
 import cases from './fixtures/contracts.json' with {type:'json'}
 
-test('host owns the four anonymous, read-only routes', () => {
+test('host owns the five anonymous, read-only routes', () => {
   assert.equal(manifest.id,'economics')
   assert.equal(manifest.minAidesVersion,'0.8.3')
   assert.deepEqual(Object.keys(connector),['operations'])
-  assert.deepEqual(connector.operations.map(op=>op.id),['catalog','economies','compare','favorite'])
+  assert.deepEqual(connector.operations.map(op=>op.id),['catalog','economies','compare','favorite','trend'])
   for(const op of connector.operations){
     assert.deepEqual(op.execution,{adapter:'host',version:1,capability:'service',action:'read',profile:{id:'worldbank'}})
     assert.deepEqual(op.effects,['read','outbound'])
-    assert.deepEqual(op.availability,op.id==='favorite'?['widget']:['view','agent'])
+    assert.deepEqual(op.availability,op.id==='favorite'?['widget']:op.id==='trend'?['agent']:['view','agent'])
     for(const schema of [op.input,op.output]) assert.equal(schema.additionalProperties,false)
     assert.ok(cases.some(c=>c.expect==='accept' && c.operation===op.id))
   }

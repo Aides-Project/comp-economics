@@ -430,6 +430,153 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "id": "trend",
+      "name": "Chart an annual GDP series",
+      "description": "Plot one indicator for one economy over at most 40 years. The year is a label. Missing measurements are blank.",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "worldbank"
+        }
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "economies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "indicators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NY.GDP.PCAP.KD",
+                "NY.GDP.PCAP.CD",
+                "NY.GDP.PCAP.PP.KD",
+                "NY.GDP.MKTP.KD",
+                "NY.GDP.MKTP.CD",
+                "NY.GDP.MKTP.KD.ZG"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 9999
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 9999
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "2"
+            ]
+          },
+          "includeAggregates": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "economies",
+          "indicators",
+          "start",
+          "end",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "common": {
+            "type": "string"
+          },
+          "definitions": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "source",
+          "updated",
+          "retrieved",
+          "url",
+          "license",
+          "attribution",
+          "coverage",
+          "common",
+          "definitions"
+        ],
+        "additionalProperties": false
+      }
     }
   ]
 }

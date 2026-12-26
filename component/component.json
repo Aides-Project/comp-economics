@@ -41,5 +41,25 @@
         "对比中国的名义人均 GDP 和实际人均 GDP。"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "series",
+      "name": "Compare indicators",
+      "entry": "views/series.json",
+      "requires": [
+        "connector:worldbank"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "favorite",
+      "name": "Favorite indicator",
+      "entry": "widgets/favorite.json",
+      "requires": [
+        "connector:worldbank"
+      ]
+    }
   ]
 }
