@@ -58,3 +58,12 @@ test('both languages cover every native field and explain export consent',()=>{
   assert.match(en['result.help'],/storage permission/)
   assert.match(zh['result.help'],/存储许可/)
 })
+
+test('offline preview includes every initial selection and only one favorite row',async()=>{
+  const {default:fixture}=await import('./fixtures/preview.json',{with:{type:'json'}})
+  for(const [lookup,selected] of [['catalog','indicators'],['economies','economies']]) {
+    const ids=fixture[lookup].items.map(row=>row.id)
+    for(const id of view.state[selected]) assert.ok(ids.includes(id))
+  }
+  assert.equal(fixture.favorite.items.length,1)
+})

@@ -1,0 +1,21 @@
+{
+  "catalog": {
+    "items": [
+      {"id":"NY.GDP.PCAP.KD","label":"NY.GDP.PCAP.KD · GDP per capita (constant 2015 US$) · 实际人均国内生产总值"},
+      {"id":"NY.GDP.PCAP.CD","label":"NY.GDP.PCAP.CD · GDP per capita (current US$) · 名义人均国内生产总值"}
+    ]
+  },
+  "economies": {
+    "items": [
+      {"id":"AUS","label":"AUS · Australia · 澳大利亚"},
+      {"id":"CHN","label":"CHN · China · 中国"},
+      {"id":"USA","label":"USA · United States · 美国"},
+      {"id":"WLD","label":"WLD · World [Aggregate / 汇总]"}
+    ]
+  },
+  "favorite": {
+    "items":[{"year":2024,"economy":"AUS","indicator":"NY.GDP.PCAP.KD","value":12345.67,"unit":"2015 USD/person","yoy":2.34}],
+    "updated":"2025-01-01",
+    "retrieved":"2025-02-01T09:00:00Z"
+  }
+}
