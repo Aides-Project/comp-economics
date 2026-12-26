@@ -25,7 +25,7 @@
   "field.attribution": "Credits",
   "field.license": "License",
   "field.coverage": "Coverage and latest values",
-  "field.common": "Years with data for every series",
+  "field.common": "Shared years · Chat shows up to 47 observations. See Compare indicators for all rows.",
   "field.definitions": "Definitions",
   "search.economies": "Name or code, such as Japan or JPN",
   "search.catalog": "Indicator, basis or WDI code",
