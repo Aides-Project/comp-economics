@@ -1,0 +1,362 @@
+[
+  {
+    "connector": "worldbank",
+    "operation": "catalog",
+    "caller": "agent",
+    "input": {
+      "term": "人均"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "economies",
+    "caller": "view",
+    "input": {
+      "term": "AU",
+      "pinned": [
+        "USA"
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "agent",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "year": 2020,
+          "economy": "AUS",
+          "indicator": "NY.GDP.PCAP.KD",
+          "unit": "2015 USD/person",
+          "value": 0
+        },
+        {
+          "year": 2021,
+          "economy": "AUS",
+          "indicator": "NY.GDP.PCAP.KD",
+          "unit": "2015 USD/person"
+        }
+      ],
+      "source": "Synthetic WDI",
+      "updated": "2025-12-01",
+      "retrieved": "2025-12-04T00:00:00Z",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=AU",
+      "license": "CC BY 4.0",
+      "attribution": "Synthetic fixture",
+      "coverage": "AUS 2020",
+      "common": "2020",
+      "definitions": "GDP per capita (constant 2015 US$)"
+    }
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS",
+        "CHN",
+        "USA"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "favorite",
+    "caller": "widget",
+    "input": {
+      "economy": "AUS",
+      "indicator": "NY.GDP.PCAP.KD"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "year": 2020,
+          "economy": "AUS",
+          "indicator": "NY.GDP.PCAP.KD",
+          "unit": "2015 USD/person"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "worldbank",
+    "operation": "favorite",
+    "caller": "agent",
+    "input": {
+      "economy": "AUS",
+      "indicator": "NY.GDP.PCAP.KD"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "widget",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "automation",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "3"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "arbitrary"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS",
+        "CHN",
+        "USA",
+        "CAN"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS/CHN"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2",
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 1900,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "agent",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "year": 2020,
+          "economy": "AUS",
+          "indicator": "NY.GDP.PCAP.KD",
+          "unit": "2015 USD/person",
+          "value": null
+        }
+      ],
+      "source": "Synthetic WDI",
+      "updated": "2025-12-01",
+      "retrieved": "2025-12-04T00:00:00Z",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=AU",
+      "license": "CC BY 4.0",
+      "attribution": "Synthetic fixture",
+      "coverage": "AUS 2020",
+      "common": "2020",
+      "definitions": "GDP per capita (constant 2015 US$)"
+    }
+  },
+  {
+    "connector": "worldbank",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "economies": [
+        "AUS"
+      ],
+      "indicators": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "start": 2020,
+      "end": 2021,
+      "source": "2"
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "year": 2020,
+          "economy": "AUS",
+          "indicator": "NY.GDP.PCAP.KD",
+          "unit": "2015 USD/person",
+          "unreviewed": true
+        }
+      ],
+      "source": "Synthetic WDI",
+      "updated": "2025-12-01",
+      "retrieved": "2025-12-04T00:00:00Z",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=AU",
+      "license": "CC BY 4.0",
+      "attribution": "Synthetic fixture",
+      "coverage": "AUS 2020",
+      "common": "2020",
+      "definitions": "GDP per capita (constant 2015 US$)"
+    }
+  }
+]

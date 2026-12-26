@@ -1,16 +1,45 @@
 {
   "schemaVersion": 1,
   "id": "economics",
-  "name": "economics",
+  "name": "Economics",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Compare World Bank indicators across economies and years.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare annual World Bank GDP indicators across economies and export the figures with sources.",
   "license": "MIT",
+  "keywords": [
+    "GDP",
+    "World Bank",
+    "WDI",
+    "PPP",
+    "人均 GDP",
+    "国内生产总值",
+    "购买力平价",
+    "世界银行"
+  ],
+  "connectors": [
+    {
+      "id": "worldbank",
+      "name": "World Bank",
+      "entry": "connector/worldbank.json"
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "economics",
+      "name": "Compare GDP",
+      "entry": "skills/economics/SKILL.md",
+      "requires": [
+        "connector:worldbank"
+      ],
+      "aliases": [
+        "GDP comparison",
+        "比较经济指标",
+        "人均 GDP 趋势"
+      ],
+      "examples": [
+        "Compare real GDP per capita in Australia, China and the United States from 2005 to 2024.",
+        "对比中国的名义人均 GDP 和实际人均 GDP。"
+      ]
     }
   ]
 }
