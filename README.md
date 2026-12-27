@@ -30,7 +30,7 @@ Compare annual GDP across economies or inspect several measures for one economy.
 
 ## Requirements
 
-Use Aides 0.8.3 or later with the reviewed World Bank service, native comparison renderer and export approval support. A network connection is required for the public directory and observations. No paid subscription, API key or spreadsheet component is needed. Offline results are unavailable. Wait after a rate limit. An unexpected source, unit, status or definition stops the read for review.
+Use Aides 0.8.6 or later with the reviewed World Bank service, native comparison renderer and export approval support. A network connection is required for the public directory and observations. No paid subscription, API key or spreadsheet component is needed. Offline results are unavailable. Wait after a rate limit. An unexpected source, unit, status or definition stops the read for review.
 
 ## Permissions
 

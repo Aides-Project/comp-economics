@@ -4,7 +4,7 @@ import view from '../component/views/series.json' with {type:'json'}
 import widget from '../component/widgets/favorite.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
-import connector from '../component/connector/worldbank.json' with {type:'json'}
+import connector from '../component/connectors/worldbank.json' with {type:'json'}
 
 test('no automatic comparison, reusable selection and explicit export projection',()=>{
   assert.equal(view.presentationVersion,4)

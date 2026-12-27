@@ -3,7 +3,7 @@
   "id": "economics",
   "name": "Economics",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Compare annual World Bank GDP indicators across economies and export the figures with sources.",
   "license": "MIT",
   "keywords": [
@@ -20,7 +20,7 @@
     {
       "id": "worldbank",
       "name": "World Bank",
-      "entry": "connector/worldbank.json"
+      "entry": "connectors/worldbank.json"
     }
   ],
   "skills": [

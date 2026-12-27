@@ -2,12 +2,12 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/worldbank.json' with {type:'json'}
+import connector from '../component/connectors/worldbank.json' with {type:'json'}
 import cases from './fixtures/contracts.json' with {type:'json'}
 
 test('host owns the five anonymous, read-only routes', () => {
   assert.equal(manifest.id,'economics')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(Object.keys(connector),['operations'])
   assert.deepEqual(connector.operations.map(op=>op.id),['catalog','economies','compare','favorite','trend'])
   for(const op of connector.operations){
