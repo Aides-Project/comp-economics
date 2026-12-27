@@ -12,7 +12,7 @@ Compare annual GDP across economies or inspect several measures for one economy.
 - Choose real GDP per person in 2015 USD, nominal GDP per person in current USD, or purchasing-power-adjusted GDP per person in 2021 international dollars. Total GDP is available in 2015 or current USD. Annual GDP growth is a percentage.
 - Switch between table and chart in a comparison result. Values retain the original units. Missing observations stay blank. A year-on-year change requires adjacent observations and a nonzero prior value. Changes in growth rates use percentage points. Compare only years shared by every series. The coverage summary gives the actual latest year for each series.
 - **Compare GDP** in Chat offers a sourced table and a separate single-series chart. Chat keeps the source and dates above the data. The table preview shows at most 47 observations. The three-economy example below has 60. If the card is partial, open **Compare indicators**, run the same selection and verify the revision date before using the full result.
-- **Favorite indicator** looks back 20 calendar years, including this one, and reports the latest observed year. It only reads a configured economy and measure while allowed. Open the View for a full comparison.
+- **Favorite indicator** looks back 20 calendar years, including this one, and reports the latest observed year. It only reads a configured economy and measure while allowed. Open the View for a full comparison. In **Edit widgets**, preview a fictional growth rate in small, medium or large. The preview works offline and leaves your selection unchanged.
 
 ## Getting started
 
@@ -40,7 +40,7 @@ Disable the relevant Area operations or remove the binding to stop reads. Rechec
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Test with a compatible host in an isolated workspace.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). The published pin predates this source tree’s connectors directory and widget previews. For local testing, use a compatible CLI and SDK from the same checkout. Update the workflow pins together once the reviewed tools are published. Test with a compatible host in an isolated workspace.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

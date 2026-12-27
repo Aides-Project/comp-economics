@@ -50,6 +50,25 @@ test('favorite has no preselected economy, mutations or background polling',()=>
   assert.equal(widget.refresh,undefined)
   assert.deepEqual(widget.dataSources[0].input,{economy:'$state.economy',indicator:'$state.indicator'})
 })
+test('favorite preview keeps one signed growth rate and adds dates in larger sizes', () => {
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(version,1)
+  assert.equal(widget.size,'medium')
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  assert.equal(sample.rows.length,3)
+  const [growth,revision,retrieval]=sample.rows
+  assert.equal(revision.title,'@l10n:field.updated')
+  assert.equal(retrieval.title,'@l10n:field.retrieved')
+  for(const copy of [en,zh]){
+    const label=key=>copy[key.slice('@l10n:'.length)]
+    assert.match(label(growth.title),/2024/)
+    assert.match(label(growth.title),/GDP/)
+    assert.equal(label(growth.value),'+2.4%')
+    for(const date of [revision,retrieval]) assert.match(label(date.value),/2025/)
+  }
+  const {widgetPresentation,...live}=widget
+  assert.doesNotMatch(JSON.stringify(live),/widget\.favorite\.sample\./)
+})
 test('both languages cover every native field and explain export consent',()=>{
   assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort())
   for(const [,key] of JSON.stringify([view,widget]).matchAll(/@l10n:([\w.]+)/g)) {

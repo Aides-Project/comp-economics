@@ -1,5 +1,30 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.favorite.sample.growth",
+          "value": "@l10n:widget.favorite.sample.rate"
+        },
+        {
+          "title": "@l10n:field.updated",
+          "value": "@l10n:widget.favorite.sample.revision"
+        },
+        {
+          "title": "@l10n:field.retrieved",
+          "value": "@l10n:widget.favorite.sample.retrieved"
+        }
+      ]
+    }
+  },
   "errorState": "@l10n:error",
   "title": "@l10n:widget.favorite.name",
   "accessibility": "@l10n:widget.status",

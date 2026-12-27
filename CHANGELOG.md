@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Favorite indicator in three sizes with a fictional annual growth rate and dates, without contacting the World Bank.
+
+### Upgrade
+
+- Use Aides 0.8.6 or later. Existing read permissions and favorite selections stay unchanged.
+
 ### Fixed
 
 - Keep sources, dates and licensing visible on partial Chat cards. Open Compare indicators to inspect the full table.
